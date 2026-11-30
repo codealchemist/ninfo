@@ -11,7 +11,7 @@ import {
   formatNutritionLabelAsText
 } from '../../data/mealText'
 import { copyElementAsImage, copyTextToClipboard } from '../../utils/clipboard'
-import FatSection from './FatSection'
+import NutritionFactsRows from './NutritionFactsRows'
 import Mtorc1Badge from './Mtorc1Badge'
 import AiButton from '../ai/AiButton'
 import { mealTarget } from '../../webmcp/targets'
@@ -24,8 +24,6 @@ interface Props {
   onShowAi: () => void
   aiActive: boolean
 }
-
-const round = (n: number) => Math.round(n * 10) / 10
 
 type CopyState = 'idle' | 'copied' | 'failed'
 
@@ -102,37 +100,7 @@ const NutritionLabel = forwardRef<HTMLDivElement, Props>(
               </button>
             </div>
           </div>
-          <div className='nutrition-label-rule nutrition-label-rule--thick' />
-          <div className='nutrition-label-calories'>
-            <span>{t('common.macros.calories')}</span>
-            <strong>{Math.round(totals.calories)}</strong>
-          </div>
-          <div className='nutrition-label-rule' />
-
-          <div className='nutrition-label-row nutrition-label-row--bold'>
-            <span>{t('common.macros.fat')}</span>
-            <span>{round(totals.fat)} g</span>
-          </div>
-          <FatSection lipids={lipids} breakdown={fatBreakdown} />
-
-          <div className='nutrition-label-rule' />
-          <div className='nutrition-label-row nutrition-label-row--bold'>
-            <span>{t('common.macros.carbs')}</span>
-            <span>{round(totals.carbs)} g</span>
-          </div>
-
-          <div className='nutrition-label-rule' />
-          <div className='nutrition-label-row nutrition-label-row--bold'>
-            <span>{t('common.macros.fiber')}</span>
-            <span>{round(totals.fiber)} g</span>
-          </div>
-
-          <div className='nutrition-label-rule' />
-          <div className='nutrition-label-row nutrition-label-row--bold'>
-            <span>{t('common.macros.protein')}</span>
-            <span>{round(totals.protein)} g</span>
-          </div>
-          <div className='nutrition-label-rule nutrition-label-rule--thick' />
+          <NutritionFactsRows totals={totals} lipids={lipids} fatBreakdown={fatBreakdown} />
         </div>
 
         <div className='nutrition-label-actions'>

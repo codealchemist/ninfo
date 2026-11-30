@@ -1,11 +1,12 @@
 import { forwardRef, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowDown, ArrowUp, ArrowUpDown, Check, Copy, Maximize2, Minimize2, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, ArrowUpDown, Check, Copy, Maximize2, Minimize2, ReceiptText, X } from 'lucide-react'
 import type { Meal, MealItem } from '../../data/types'
 import { MACRO_KEYS, type MacroKey } from '../../data/types'
 import { formatMealItemsAsText } from '../../data/mealText'
 import { copyTextToClipboard } from '../../utils/clipboard'
+import SelectedItemsLabelModal from './SelectedItemsLabelModal'
 
 type SortColumn = MacroKey
 type SortDirection = 'asc' | 'desc'
@@ -24,14 +25,17 @@ const MealItemsTable = forwardRef<HTMLDivElement, Props>(function MealItemsTable
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
   const [maximized, setMaximized] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [labelOpen, setLabelOpen] = useState(false)
 
   useEffect(() => {
     setSelectedIds(new Set())
     setSort(null)
+    setLabelOpen(false)
   }, [meal.key])
 
   useEffect(() => {
-    if (!maximized) return
+    // The selection label's Modal handles Escape itself while it's open.
+    if (!maximized || labelOpen) return
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
       // Claimed in the capture phase so the card underneath doesn't also flip back (see Modal).
@@ -42,7 +46,7 @@ const MealItemsTable = forwardRef<HTMLDivElement, Props>(function MealItemsTable
     }
     window.addEventListener('keydown', handleKeyDown, true)
     return () => window.removeEventListener('keydown', handleKeyDown, true)
-  }, [maximized, selectedIds])
+  }, [maximized, selectedIds, labelOpen])
 
   const rows = useMemo(() => {
     if (!sort) return meal.items
@@ -83,6 +87,23 @@ const MealItemsTable = forwardRef<HTMLDivElement, Props>(function MealItemsTable
       setTimeout(() => setCopied(false), 1500)
     }
   }
+
+  // In table order, so the label lists them as they appear in the sheet.
+  const selectedItems = useMemo(() => meal.items.filter((i) => selectedIds.has(i.id)), [meal.items, selectedIds])
+
+  const labelButton = selectedItems.length > 0 && (
+    <button
+      className="icon-button icon-button--ghost"
+      onClick={(e) => {
+        e.stopPropagation()
+        setLabelOpen(true)
+      }}
+      aria-label={t('meals.table.showLabelAria', { count: selectedItems.length })}
+      title={t('meals.table.showLabelAria', { count: selectedItems.length })}
+    >
+      <ReceiptText size={14} />
+    </button>
+  )
 
   const sortIcon = (column: SortColumn) => {
     if (!sort || sort.column !== column) return <ArrowUpDown size={11} className="sort-icon" />
@@ -146,6 +167,7 @@ const MealItemsTable = forwardRef<HTMLDivElement, Props>(function MealItemsTable
           {selectedSuffix}
         </span>
         <div className="meal-items-table-actions">
+          {labelButton}
           <button
             className="icon-button icon-button--ghost"
             onClick={handleCopy}
@@ -188,6 +210,7 @@ const MealItemsTable = forwardRef<HTMLDivElement, Props>(function MealItemsTable
                   {selectedSuffix}
                 </span>
                 <div className="meal-items-table-actions">
+                  {labelButton}
                   <button
                     className="icon-button icon-button--ghost"
                     onClick={handleCopy}
@@ -209,6 +232,10 @@ const MealItemsTable = forwardRef<HTMLDivElement, Props>(function MealItemsTable
           </div>,
           document.body
         )}
+
+      {labelOpen && selectedItems.length > 0 && (
+        <SelectedItemsLabelModal items={selectedItems} onClose={() => setLabelOpen(false)} />
+      )}
     </div>
   )
 })

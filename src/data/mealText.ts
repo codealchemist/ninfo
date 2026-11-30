@@ -57,24 +57,43 @@ export function formatMealItemsAsText(
 
 const RULE = '⎯'.repeat(17)
 
-/** Mirrors the on-screen "Nutrition Facts" label, ruled lines and all, as plain text. */
+/** "Food ×2 (150 g)" — one item's name as shown on its own label. */
+export function formatItemName(item: MealItem): string {
+  const qty = item.quantity !== 1 ? ` ×${item.quantity}` : ''
+  const grams = item.grams > 0 ? ` (${round(item.grams)} g)` : ''
+  return `${item.food}${qty}${grams}`
+}
+
+/**
+ * Mirrors the on-screen "Nutrition Facts" label, ruled lines and all, as plain text. `meal` can
+ * also be a subset of a meal's items (see groupIntoMeals) — a single item is then named in the
+ * heading, and several are listed under it, so the copied text says what it adds up.
+ */
 export function formatNutritionLabelAsText(
   meal: Meal,
-  fat: FatBreakdown
+  fat: FatBreakdown,
+  { subset = false }: { subset?: boolean } = {}
 ): string {
   const macros = i18n.t('common.macros', { returnObjects: true }) as Record<string, string>
   const fatSection = i18n.t('meals.fatSection', { returnObjects: true }) as Record<string, string>
   const itemsCount = i18n.t('meals.nutritionLabel.itemsCount', { count: meal.items.length })
+  const when = `${formatMealDateLabel(meal.date)}, ${meal.time}`
+  const single = subset && meal.items.length === 1
 
   const lines = [
     RULE,
-    `${i18n.t('meals.nutritionLabel.title')} — ${formatMealDateLabel(meal.date)}, ${meal.time} (${itemsCount})`,
+    single
+      ? `${i18n.t('meals.nutritionLabel.title')} — ${formatItemName(meal.items[0])} — ${when}`
+      : `${i18n.t('meals.nutritionLabel.title')} — ${when} (${itemsCount})`,
+  ]
+  if (subset && !single) lines.push(...meal.items.map((item) => `- ${formatItemName(item)}`))
+  lines.push(
     RULE,
     `${macros.calories}: ${Math.round(meal.totals.calories)}`,
     RULE,
     `${macros.fat}: ${round(meal.totals.fat)}g`,
     `  ${fatSection.unsaturated}: ${round(fat.unsaturated)}g / ${fatSection.saturated}: ${round(fat.saturated)}g`
-  ]
+  )
 
   if (fat.trans > 0) lines.push(`  ${fatSection.trans}: ${round(fat.trans)}g`)
 

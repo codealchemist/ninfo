@@ -537,7 +537,9 @@ export const es: typeof en = {
       selectedItems_other:
         '{{count}} elementos seleccionados de la comida de las {{time}}',
       itemsAtMeal_one: 'Comida de las {{time}} — {{count}} elemento',
-      itemsAtMeal_other: 'Comida de las {{time}} — {{count}} elementos'
+      itemsAtMeal_other: 'Comida de las {{time}} — {{count}} elementos',
+      showLabelAria_one: 'Info nutricional del elemento seleccionado',
+      showLabelAria_other: 'Info nutricional de los {{count}} elementos seleccionados'
     },
     nutritionLabel: {
       title: 'Info Nutricional',

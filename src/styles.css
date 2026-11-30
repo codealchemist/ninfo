@@ -5011,3 +5011,22 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Nutrition Facts label for the rows selected in a meal's food details table */
+
+.selected-items-label-modal {
+  padding: 16px 8px 4px;
+  width: min(92vw, 320px);
+}
+
+/* Room for the modal's close button beside the title. */
+.selected-items-label-modal .nutrition-label-title {
+  padding-right: 28px;
+  overflow-wrap: anywhere;
+}
+
+.selected-items-label-list {
+  margin: 2px 0 4px;
+  padding-left: 16px;
+  font-size: 11.5px;
+}

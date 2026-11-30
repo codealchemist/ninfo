@@ -527,7 +527,9 @@ export const en = {
       selectedItems_one: '{{count}} selected item from meal at {{time}}',
       selectedItems_other: '{{count}} selected items from meal at {{time}}',
       itemsAtMeal_one: 'Meal at {{time}} — {{count}} item',
-      itemsAtMeal_other: 'Meal at {{time}} — {{count}} items'
+      itemsAtMeal_other: 'Meal at {{time}} — {{count}} items',
+      showLabelAria_one: 'Nutrition facts for the selected item',
+      showLabelAria_other: 'Nutrition facts for the {{count}} selected items'
     },
     nutritionLabel: {
       title: 'Nutrition Facts',
