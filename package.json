@@ -1,6 +1,6 @@
 {
   "name": "ninfo",
-  "version": "1.21.0",
+  "version": "1.22.0",
   "description": "Nutritional reports",
   "type": "module",
   "main": "index.js",
