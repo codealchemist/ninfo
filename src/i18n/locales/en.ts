@@ -540,7 +540,8 @@ export const en = {
       detailsHint: 'Click for food details →',
       itemsCount_one: '{{count}} item',
       itemsCount_other: '{{count}} items',
-      totals: 'Totals'
+      totals: 'Totals',
+      servingSize: 'Serving size'
     },
     mtorc1: {
       title: 'mTORC1 activation',

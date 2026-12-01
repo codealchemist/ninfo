@@ -550,7 +550,8 @@ export const es: typeof en = {
       detailsHint: 'Toca para ver los detalles →',
       itemsCount_one: '{{count}} elemento',
       itemsCount_other: '{{count}} elementos',
-      totals: 'Totales'
+      totals: 'Totales',
+      servingSize: 'Porción'
     },
     mtorc1: {
       title: 'Activación de mTORC1',

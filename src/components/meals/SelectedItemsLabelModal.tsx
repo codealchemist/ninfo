@@ -4,7 +4,7 @@ import { Check, Copy, Image as ImageIcon } from 'lucide-react'
 import type { MealItem } from '../../data/types'
 import { groupIntoMeals } from '../../data/aggregate/dailyTotals'
 import { analyzeFat } from '../../data/lipidAnalysis'
-import { formatItemName, formatMealDateLabel, formatNutritionLabelAsText } from '../../data/mealText'
+import { formatItemName, formatMealDateLabel, formatNutritionLabelAsText, totalGrams } from '../../data/mealText'
 import { copyElementAsImage, copyTextToClipboard } from '../../utils/clipboard'
 import Modal from '../common/Modal'
 import NutritionFactsRows from './NutritionFactsRows'
@@ -64,7 +64,12 @@ export default function SelectedItemsLabelModal({ items, onClose }: Props) {
               ))}
             </ul>
           )}
-          <NutritionFactsRows totals={selection.totals} lipids={selection.lipids} fatBreakdown={fatBreakdown} />
+          <NutritionFactsRows
+            totals={selection.totals}
+            lipids={selection.lipids}
+            fatBreakdown={fatBreakdown}
+            grams={totalGrams(items)}
+          />
         </div>
 
         <div className='nutrition-label-actions'>

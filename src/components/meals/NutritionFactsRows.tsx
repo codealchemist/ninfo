@@ -9,15 +9,23 @@ interface Props {
   totals: MacroTotals
   lipids: LipidTotals
   fatBreakdown: FatBreakdown
+  /** Total weight of the food, in grams — the "serving size". Hidden when none was logged. */
+  grams: number
 }
 
 /** The body of a "Nutrition Facts" label — calories, then fat (with its quality breakdown),
  * carbs, fiber and protein — shared by the meal card and the selected-items label. */
-export default function NutritionFactsRows({ totals, lipids, fatBreakdown }: Props) {
+export default function NutritionFactsRows({ totals, lipids, fatBreakdown, grams }: Props) {
   const { t } = useTranslation()
 
   return (
     <>
+      {grams > 0 && (
+        <div className='nutrition-label-row nutrition-label-serving'>
+          <span>{t('meals.nutritionLabel.servingSize')}</span>
+          <span>{round(grams)} g</span>
+        </div>
+      )}
       <div className='nutrition-label-rule nutrition-label-rule--thick' />
       <div className='nutrition-label-calories'>
         <span>{t('common.macros.calories')}</span>

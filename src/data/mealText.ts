@@ -57,6 +57,11 @@ export function formatMealItemsAsText(
 
 const RULE = '⎯'.repeat(17)
 
+/** Total weight of some food items, in grams (each row's grams already cover its quantity). */
+export function totalGrams(items: MealItem[]): number {
+  return items.reduce((sum, item) => sum + item.grams, 0)
+}
+
 /** "Food ×2 (150 g)" — one item's name as shown on its own label. */
 export function formatItemName(item: MealItem): string {
   const qty = item.quantity !== 1 ? ` ×${item.quantity}` : ''
@@ -87,6 +92,8 @@ export function formatNutritionLabelAsText(
       : `${i18n.t('meals.nutritionLabel.title')} — ${when} (${itemsCount})`,
   ]
   if (subset && !single) lines.push(...meal.items.map((item) => `- ${formatItemName(item)}`))
+  const grams = totalGrams(meal.items)
+  if (grams > 0) lines.push(`${i18n.t('meals.nutritionLabel.servingSize')}: ${round(grams)}g`)
   lines.push(
     RULE,
     `${macros.calories}: ${Math.round(meal.totals.calories)}`,

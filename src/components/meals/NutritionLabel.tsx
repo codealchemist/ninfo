@@ -8,7 +8,8 @@ import { analyzeGlycemicRisk } from '../../data/glycemicRisk'
 import { buildWarningStamps } from '../../data/warningStamps'
 import {
   formatMealDateLabel,
-  formatNutritionLabelAsText
+  formatNutritionLabelAsText,
+  totalGrams
 } from '../../data/mealText'
 import { copyElementAsImage, copyTextToClipboard } from '../../utils/clipboard'
 import NutritionFactsRows from './NutritionFactsRows'
@@ -100,7 +101,7 @@ const NutritionLabel = forwardRef<HTMLDivElement, Props>(
               </button>
             </div>
           </div>
-          <NutritionFactsRows totals={totals} lipids={lipids} fatBreakdown={fatBreakdown} />
+          <NutritionFactsRows totals={totals} lipids={lipids} fatBreakdown={fatBreakdown} grams={totalGrams(meal.items)} />
         </div>
 
         <div className='nutrition-label-actions'>
